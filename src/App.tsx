@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react'
 import {
   Activity, ArrowDownToLine, ArrowRight, Boxes, Check, CirclePlay, Gauge,
-  Layers3, RotateCcw, ShieldCheck, StepForward, X,
+  GitFork, Layers3, RotateCcw, ShieldCheck, StepForward, X,
 } from 'lucide-react'
 import { benchmark, createInitialState, invariantReport, PAGE_BYTES, runRound, setDraftLength, setPageSize, type LabState } from './domain'
+import BranchLab from './BranchLab'
 
-type View = 'trace' | 'draft' | 'cache' | 'records' | 'compare'
+type View = 'trace' | 'draft' | 'cache' | 'records' | 'compare' | 'branches'
 const views: Array<{ id: View; label: string; icon: typeof Activity }> = [
   { id: 'trace', label: '解码轨迹', icon: Activity },
   { id: 'draft', label: '草稿与验证', icon: ShieldCheck },
+  { id: 'branches', label: '多分支并行', icon: GitFork },
   { id: 'cache', label: 'KV Cache', icon: Layers3 },
   { id: 'records', label: '接受 / 拒绝', icon: Boxes },
   { id: 'compare', label: '吞吐对比', icon: Gauge },
@@ -141,6 +143,7 @@ export default function App() {
           </aside>
         </section>}
 
+        {view === 'branches' && <BranchLab />}
         {view === 'draft' && <section className="module-view panel"><div className="module-title"><div className="panel-kicker">DRAFT / VERIFIER</div><h2>草稿模型输出与验证判定</h2><p>最近一轮的提议位置、逐 token 判定和验证模型最终提交结果。</p></div><div className="table-wrap"><table><thead><tr><th>位置</th><th>草稿 token</th><th>验证模型 token</th><th>判定</th><th>结果</th></tr></thead><tbody>{latest ? state.tokens.filter((token) => token.round === latest.id).map((token) => <tr key={token.id}><td className="mono">{token.position}</td><td>{token.source === 'draft' ? token.text : '—'}</td><td>{token.source === 'verifier' ? token.text : token.decision === 'accepted' ? token.text : '—'}</td><td><span className={'decision-pill ' + token.decision}>{token.decision === 'accepted' ? '接受' : token.decision === 'rejected' ? '拒绝' : '替代 token'}</span></td><td>{token.source === 'verifier' ? '已提交' : token.decision === 'accepted' ? '保留 KV' : '回滚草稿'}</td></tr>) : <tr><td colSpan={5} className="empty-cell">执行一轮后查看验证明细</td></tr>}</tbody></table></div></section>}
 
         {view === 'cache' && <section className="module-view panel"><div className="module-title"><div className="panel-kicker">PAGED KV CACHE</div><h2>缓存页生命周期</h2><p>活跃页承载已提交 token；空页保留用于后续轮次复用。</p></div><div className="cache-grid">{state.pages.length ? state.pages.map((page) => <article className={'cache-page-card ' + page.state} key={page.id}><div className="cache-page-head"><strong>{page.id}</strong><span>{page.state === 'active' ? 'ACTIVE' : 'FREE'}</span></div><div className="slot-list">{page.slots.map((token, index) => <div className={token ? 'slot filled' : 'slot'} key={index}><span>{String(index).padStart(2, '0')}</span><b>{token?.text ?? 'empty'}</b><small>{token ? 'pos ' + token.position : '—'}</small></div>)}</div><div className="page-foot"><span>{page.used} / {state.pageSize} slots</span><span>refs {page.refs}</span><span>{formatBytes(PAGE_BYTES)}</span></div></article>) : <div className="empty-state">缓存尚未分配。执行一轮开始观察页创建与占用。</div>}</div><div className="cache-ledger"><span><i className="legend-swatch active-swatch" />活跃 <b>{activePages.length}</b></span><span><i className="legend-swatch free-swatch" />可复用 <b>{state.pages.filter((page) => page.state === 'free').length}</b></span><span>总分配 <b>{state.pages.length}</b></span></div></section>}

@@ -7,7 +7,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "test": "tsx --test src/domain.test.ts"
+    "test": "tsx --test src/domain.test.ts src/branchDomain.test.ts"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

@@ -248,3 +248,84 @@ td { color: #4b5856; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ===== 多分支并行实验台 ===== */
+.branch-lab { display: grid; gap: 16px; }
+.branch-controls { display: grid; gap: 10px; justify-items: end; }
+.branch-scenario-switch { display: flex; gap: 8px; }
+.scenario-button { display: grid; gap: 2px; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 9px 12px; min-width: 168px; }
+.scenario-button strong { font-size: 12px; color: #3c4a48; }
+.scenario-button small { font: 9px var(--mono); color: #85918f; }
+.scenario-button.active { border-color: var(--teal); background: var(--teal-soft); box-shadow: inset 0 0 0 1px var(--teal); }
+.scenario-button.active strong { color: #176e68; }
+.branch-run-controls { display: flex; gap: 7px; }
+.branch-metric-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.branch-metric-strip div { border: 1px solid var(--line); border-radius: 6px; background: #fafcfb; padding: 12px 14px; }
+.branch-metric-strip span { display: block; color: #7d8987; font-size: 9px; margin-bottom: 6px; }
+.branch-metric-strip strong { font: 18px var(--mono); color: #2d3b3a; }
+.branch-metric-strip .metric-error strong { color: var(--coral); }
+.branch-round-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border: 1px solid #d5e9e2; background: #eff8f4; border-radius: 6px; padding: 11px 14px; }
+.branch-round-head > div { display: flex; align-items: center; gap: 8px; color: #3c6f65; font-size: 12px; }
+.branch-round-head b { font-family: var(--mono); }
+.verify-budget { font: 10px var(--mono); color: #5d7a72; background: #fff; border: 1px solid #cbe4dc; border-radius: 4px; padding: 5px 8px; }
+.branch-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+.panel-inner { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 14px 15px; }
+.panel-inner-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.panel-inner-head strong { font-size: 13px; color: #334240; }
+.panel-inner-head span { font: 9px var(--mono); color: #8a9593; }
+.trie-canvas { display: grid; gap: 10px; }
+.trie-level { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: center; }
+.trie-level-label { font: 9px var(--mono); color: #8a9593; }
+.trie-level-nodes { display: flex; gap: 8px; flex-wrap: wrap; }
+.trie-node { position: relative; display: grid; gap: 3px; min-width: 96px; border: 1px solid #d2e7e1; border-radius: 6px; background: #f2faf7; padding: 8px 10px; }
+.trie-node b { font: 11px var(--mono); color: #2f5d55; font-weight: 500; }
+.trie-node small { font: 8px var(--mono); color: #7a948d; }
+.trie-node-state { display: flex; align-items: center; gap: 6px; }
+.trie-node-state em { font-style: normal; font: 8px var(--mono); border-radius: 3px; padding: 2px 5px; }
+.shared-tag { background: #dff0e9; color: #2f7a67; }
+.private-tag { background: #eef1f0; color: #7a8584; }
+.trie-node.accepted { border-color: #9cd2c5; }
+.trie-node.accepted .trie-node-state svg { color: var(--teal); }
+.trie-node.shared { background: #e6f5ef; border-color: #7fc3b4; }
+.trie-node.rejected { background: #fdf4f2; border-color: #ecc9c1; opacity: .82; }
+.trie-node.rejected b { color: #a35c50; }
+.trie-node.rejected .trie-node-state svg { color: var(--coral); }
+.trie-node.on-selected:not(.rejected) { box-shadow: inset 0 0 0 1px var(--teal); }
+.trie-legend { display: flex; gap: 18px; margin-top: 14px; padding-top: 11px; border-top: 1px solid #edf0ef; color: #778381; font-size: 9px; }
+.trie-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.accepted-dot { background: #4ba895; }
+.shared-dot { background: #7fc3b4; }
+.rejected-dot { background: #d88a7d; }
+.accepted-pill { background: var(--teal-soft); color: #2f7a67; }
+.verifier-path { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 5px; background: #f7faf9; border: 1px dashed #cfd8d5; color: #5c6a68; font: 10px var(--mono); }
+.verifier-path svg { color: var(--teal); }
+.footprint-panel .branch-label { color: #93a09d; font-family: 'IBM Plex Sans', sans-serif; margin-left: 6px; }
+.footprint-check { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 13px; padding-top: 12px; border-top: 1px solid #edf0ef; color: #778381; font-size: 10px; }
+.footprint-check b { color: #3c4a48; }
+.scenario-benchmark { margin-top: 2px; }
+.scenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.scenario-card { border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+.scenario-card.selected { border-color: #74b4a8; box-shadow: inset 0 0 0 1px #74b4a8; }
+.scenario-card-head { display: flex; justify-content: space-between; align-items: center; }
+.scenario-card-head strong { font-size: 13px; color: #2d3b3a; }
+.scenario-card-head span { border-radius: 3px; padding: 3px 6px; background: var(--teal-soft); color: #32776d; font-size: 9px; }
+.scenario-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+.scenario-stats div { display: grid; gap: 4px; }
+.scenario-stats span { color: #7d8987; font-size: 9px; }
+.scenario-stats b { font: 15px var(--mono); color: #354241; }
+.scenario-stats b small { font: 9px 'IBM Plex Sans', sans-serif; color: #75817f; }
+
+@media (max-width: 940px) {
+  .branch-grid { grid-template-columns: 1fr; }
+  .branch-metric-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scenario-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .branch-controls { justify-items: stretch; width: 100%; }
+  .branch-scenario-switch { width: 100%; }
+  .scenario-button { flex: 1; min-width: 0; }
+  .branch-metric-strip { grid-template-columns: 1fr 1fr; }
+  .scenario-stats { grid-template-columns: 1fr 1fr; }
+  .branch-round-head { flex-direction: column; align-items: flex-start; }
+}
